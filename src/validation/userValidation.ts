@@ -1,38 +1,39 @@
 import Joi from 'joi'
 
 export const userCreateValidation = Joi.object({
-  firstName: Joi.string().trim().required().messages({
-    'any.required': 'First name is required',
-    'string.empty': 'First name cannot be empty',
+  username: Joi.string().trim().min(3).max(191).required().messages({
+    'any.required': 'Username is required',
+    'string.empty': 'Username cannot be empty',
   }),
-  lastName: Joi.string().trim().required().messages({
-    'any.required': 'Last name is required',
-    'string.empty': 'Last name cannot be empty',
+  name: Joi.string().trim().max(191).required().messages({
+    'any.required': 'Name is required',
+    'string.empty': 'Name cannot be empty',
   }),
   email: Joi.string().trim().email().required().messages({
     'any.required': 'Email is required',
     'string.email': 'Enter a valid email',
   }),
-  phone: Joi.string().trim().allow(null, '').optional(),
+  password: Joi.string().min(8).required().messages({
+    'any.required': 'Password is required',
+    'string.min': 'Password must be at least 8 characters',
+  }),
 }).meta({ className: 'UserCreateValidation' })
 
 export const userUpdateValidation = Joi.object({
-  firstName: Joi.string().trim().optional().messages({
-    'string.empty': 'First name cannot be empty',
-  }),
-  lastName: Joi.string().trim().optional().messages({
-    'string.empty': 'Last name cannot be empty',
-  }),
+  username: Joi.string().trim().min(3).max(191).optional(),
+  name: Joi.string().trim().max(191).allow(null, '').optional(),
   email: Joi.string().trim().email().optional().messages({
     'string.email': 'Enter a valid email',
   }),
-  phone: Joi.string().trim().allow(null, '').optional(),
+  password: Joi.string().min(8).optional().messages({
+    'string.min': 'Password must be at least 8 characters',
+  }),
 }).meta({ className: 'UserUpdateValidation' })
 
 export const userParamsValidation = Joi.object({
-  uuid: Joi.string().uuid().required().messages({
-    'any.required': 'User uuid is required',
-    'string.guid': 'User uuid must be a valid UUID',
+  id: Joi.number().integer().positive().required().messages({
+    'any.required': 'User id is required',
+    'number.base': 'User id must be a number',
   }),
 }).meta({ className: 'UserParamsValidation' })
 

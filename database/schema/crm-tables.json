@@ -1,0 +1,3360 @@
+{
+  "roles": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "guard_name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  },
+  "permissions": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "guard_name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "description",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  },
+  "role_permissions": {
+    "columns": [
+      {
+        "name": "permission_id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "role_id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "role_permissions_fx_role_permissions_role_id_foreign",
+        "unique": false,
+        "fields": [
+          "role_id"
+        ]
+      }
+    ]
+  },
+  "departments": {
+    "columns": [
+      {
+        "name": "deptid",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "deptname",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "hour",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "depthidden",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  },
+  "sub_departments": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "department_id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "sub_department",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": {
+          "literal": "CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": {
+          "literal": "CURRENT_TIMESTAMP"
+        }
+      }
+    ],
+    "indexes": []
+  },
+  "categories": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "module",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "expenses"
+      },
+      {
+        "name": "color",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "success"
+      },
+      {
+        "name": "active",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 1
+      },
+      {
+        "name": "order",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "pipeline",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  },
+  "status": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "status",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "color",
+        "type": "STRING",
+        "length": 12,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "#FE528C"
+      }
+    ],
+    "indexes": []
+  },
+  "lost_stage": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": {
+          "literal": "CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "status",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "1"
+      }
+    ],
+    "indexes": []
+  },
+  "yards": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": {
+          "literal": "CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": {
+          "literal": "CURRENT_TIMESTAMP"
+        }
+      },
+      {
+        "name": "email",
+        "type": "STRING",
+        "length": 250,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  },
+  "countries": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "code",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      }
+    ],
+    "indexes": []
+  },
+  "users": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "username",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": true,
+        "defaultValue": ""
+      },
+      {
+        "name": "email",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": true,
+        "defaultValue": ""
+      },
+      {
+        "name": "email_verified_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "password",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "banned",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "ban_reason",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "last_ip",
+        "type": "STRING",
+        "length": 40,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "last_login",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "slack_webhook_url",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "calendar_token",
+        "type": "STRING",
+        "length": 60,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": true,
+        "defaultValue": ""
+      },
+      {
+        "name": "access_token",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "email_preferences",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "locale",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "en"
+      },
+      {
+        "name": "unsubscribed_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "google2fa_enable",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "google2fa_secret",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "on_holiday",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "remember_token",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "deleted_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "has_chats",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "whatsapp_optin",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "imap_host",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "imap_username",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "imap_password",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "mail_port",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "mail_driver",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "send_mail_port",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "inmail_encryption",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "in_mail_port",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "inmail_host",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "is_login",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "inMeeting",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "is_break",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 100
+      },
+      {
+        "name": "assign",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "daily_target",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "daily_leads_quota",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "assignQuota",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "monthly_target",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "ip_status",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "active",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 100
+      },
+      {
+        "name": "shiftTime",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "ringcentral_extension_id",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "ringcentral_status",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "is_on_call",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "ringcentral_last_status_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "otp",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "otp_expires_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "users_fx_users_calendar_token_unique",
+        "unique": true,
+        "fields": [
+          "calendar_token"
+        ]
+      },
+      {
+        "name": "users_fx_users_email_unique",
+        "unique": true,
+        "fields": [
+          "email"
+        ]
+      },
+      {
+        "name": "users_fx_users_is_on_call_index",
+        "unique": false,
+        "fields": [
+          "is_on_call"
+        ]
+      },
+      {
+        "name": "users_fx_users_ringcentral_extension_id_index",
+        "unique": false,
+        "fields": [
+          "ringcentral_extension_id"
+        ]
+      },
+      {
+        "name": "users_fx_users_username_unique",
+        "unique": true,
+        "fields": [
+          "username"
+        ]
+      }
+    ]
+  },
+  "profiles": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "company",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "job_title",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "N/A"
+      },
+      {
+        "name": "city",
+        "type": "STRING",
+        "length": 40,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "country",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "address",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "-"
+      },
+      {
+        "name": "phone",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "-"
+      },
+      {
+        "name": "mobile",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "skype",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "avatar",
+        "type": "TEXT",
+        "length": "long",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "use_gravatar",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 1
+      },
+      {
+        "name": "hourly_rate",
+        "type": "DECIMAL",
+        "precision": 10,
+        "scale": 2,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "state",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "zip_code",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "website",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "twitter",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "signature",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "email_signature",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "channels",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "[\"slack\",\"mail\",\"database\",\"sms\",\"whatsapp\"]"
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "deleted_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  },
+  "model_has_roles": {
+    "columns": [
+      {
+        "name": "role_id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "model_type",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "model_id",
+        "type": "BIGINT",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "model_has_roles_fx_model_has_roles_model_type_model_id_index",
+        "unique": false,
+        "fields": [
+          "model_type",
+          "model_id"
+        ]
+      }
+    ]
+  },
+  "leads": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "source",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "stage_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "lost_stage_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "job_title",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "company",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "phone",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "mobile",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "email",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "secondaryEmail",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "address1",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "address2",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "city",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "state",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "zip_code",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "country",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "billingcity",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "billingzip_code",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "billingstate",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "paymentOption",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "cardNumber",
+        "type": "BIGINT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "expiryDate",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "cvv",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chequeNumber",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refNumber",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "timezone",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "website",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "skype",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "facebook",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "twitter",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "linkedin",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "sales_rep",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "old_sales_rep",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "lead_score",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 10
+      },
+      {
+        "name": "due_date",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "lead_value",
+        "type": "DECIMAL",
+        "precision": 10,
+        "scale": 2,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "computed_value",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "$0.00"
+      },
+      {
+        "name": "todo_percent",
+        "type": "DECIMAL",
+        "precision": 10,
+        "scale": 2,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "message",
+        "type": "TEXT",
+        "length": "long",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "has_email",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "has_activity",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "next_followup",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "unsubscribed_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "archived_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "converted_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "token",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "deleted_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "has_chats",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "whatsapp_optin",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "rating_status",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "cold"
+      },
+      {
+        "name": "year",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "make",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "model",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "partnew",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "engineType",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "hnumber",
+        "type": "TEXT",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "vin",
+        "type": "STRING",
+        "length": 150,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "addprice",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "warranty",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "miles",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "size_engine",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "is_read",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "0"
+      },
+      {
+        "name": "utm_campaign",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "utm_medium",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "utm_source",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "won_date",
+        "type": "DATEONLY",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "won_amount",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shipping_date",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shipping_amount",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shipping_address",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_date",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_amount",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_reason",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refund_date",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refund_amount",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refund_reason",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refund_type",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard_credit1_amount",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard_credit2_amount",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard_credit1_status",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard_credit2_status",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard_credit",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard1_order_date",
+        "type": "STRING",
+        "length": 20,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard1_order_no",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard1_name",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard1_shipping_price",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "addYard",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard2_order_date",
+        "type": "STRING",
+        "length": 20,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard2_order_no",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard2_name",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yard2_shipping_price",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "grossProfit",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "contactPersonName",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "contactPersonNumber",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "forklift",
+        "type": "STRING",
+        "length": 11,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "forklift_amount",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shipping_type",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "sameasbilling",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "carrierName",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "deliverDate",
+        "type": "STRING",
+        "length": 20,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "credit_status",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_won_date",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_under_review_date",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_lost_date",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "tracking_no",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "tracking_url",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "purchase_number",
+        "type": "STRING",
+        "length": 20,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "invoice_number",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "vendor_name",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "is_live",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "web_name",
+        "type": "STRING",
+        "length": 40,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "ip_address",
+        "type": "STRING",
+        "length": 40,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "part_price",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "premium_price",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "standard_price",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "tax_percentage",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "tax_amount",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "sale_price",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "notification_status",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "leadStatus",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "transmissionVariant",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "merchandisePicked",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refundMode",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refundOption",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "restockingFee",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "finalGp",
+        "type": "STRING",
+        "length": 200,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "no_connectivity_date",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refundStatus",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "nameonCardRefund",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "billingAddressRefund",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": ""
+      },
+      {
+        "name": "accountNumberWireRefund",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "routingNumberWireRefund",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "nameOnWireAccountRefund",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "nameonChequeRefund",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "cardNumberRefund",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "expiryDateRefund",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "cvvRefund",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "standardMiles",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "premiumMiles",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "yearTransmission",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "sku",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "userTimezone",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "contactTime",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shopName",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "policy",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "expectedGp",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "importantNotes",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "budget",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "expectedMiles",
+        "type": "STRING",
+        "length": 250,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "dbPrice",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "mobile2",
+        "type": "STRING",
+        "length": 15,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "mobile3",
+        "type": "STRING",
+        "length": 15,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "is_notification_sales",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "is_notification_user",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "quotePrice",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "counter_offer",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "coupon_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "offer_status",
+        "type": "STRING",
+        "length": 250,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "ecomm_product_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "extendedWarrantyAmount",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "extendedWarrantyId",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "extendedWarrantyMonths",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "leadAddress",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "proccessing_percentage",
+        "type": "FLOAT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "proccessing_fee",
+        "type": "FLOAT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "abandoned_cart",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "is_premium",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "tax_state",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "price_range",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "miles_range",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "gclid",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refund_notes",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "refund_approved_by",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_notes",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_evidence",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_processor",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "manual_assigned",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "manual_assigned_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "voxforce_lead_id",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "voxforce_status",
+        "type": "STRING",
+        "length": 160,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "voxforce_next_attempt_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "voxforce_do_not_resend",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": [
+      {
+        "name": "leads_created_at_and_deleted_at_idx",
+        "unique": false,
+        "fields": [
+          "created_at",
+          "deleted_at"
+        ]
+      },
+      {
+        "name": "leads_notification_sound_idx",
+        "unique": false,
+        "fields": [
+          "is_notification_sales"
+        ]
+      },
+      {
+        "name": "leads_sales_rep_leads",
+        "unique": false,
+        "fields": [
+          "sales_rep",
+          "notification_status",
+          "deleted_at"
+        ]
+      }
+    ]
+  },
+  "clients": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": true,
+        "autoIncrement": true,
+        "unique": false
+      },
+      {
+        "name": "uuid",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "code",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "individual",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "primary_contact",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "email",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "stage_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "sales_rep",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "client_category_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "status_updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "lead_id",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "website",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "phone",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "mobile",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shipping",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "shippingDate",
+        "type": "DATEONLY",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "deliveryDate",
+        "type": "DATEONLY",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "lead_value",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "invoice_no",
+        "type": "STRING",
+        "length": 255,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "status",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "statusYard",
+        "type": "STRING",
+        "length": 20,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "order_no",
+        "type": "STRING",
+        "length": 50,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "chargeback_amt",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "gross_profit",
+        "type": "INTEGER",
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "fax",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "address1",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "address2",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "city",
+        "type": "STRING",
+        "length": 100,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "state",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "locale",
+        "type": "STRING",
+        "length": 10,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "en"
+      },
+      {
+        "name": "country",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "tax_number",
+        "type": "STRING",
+        "length": 64,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "zip_code",
+        "type": "STRING",
+        "length": 20,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "currency",
+        "type": "STRING",
+        "length": 32,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "USD"
+      },
+      {
+        "name": "expense",
+        "type": "DECIMAL",
+        "precision": 10,
+        "scale": 2,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "balance",
+        "type": "DECIMAL",
+        "precision": 10,
+        "scale": 2,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "paid",
+        "type": "DECIMAL",
+        "precision": 10,
+        "scale": 2,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": 0
+      },
+      {
+        "name": "skype",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "linkedin",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "facebook",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "twitter",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "notes",
+        "type": "TEXT",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "logo",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": false,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false,
+        "defaultValue": "default_avatar.png"
+      },
+      {
+        "name": "owner",
+        "type": "INTEGER",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "slack_webhook_url",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "unsubscribed_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "deleted_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "stripe_id",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "card_brand",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "card_last_four",
+        "type": "STRING",
+        "length": 191,
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      },
+      {
+        "name": "trial_ends_at",
+        "type": "DATE",
+        "allowNull": true,
+        "primaryKey": false,
+        "autoIncrement": false,
+        "unique": false
+      }
+    ],
+    "indexes": []
+  }
+}

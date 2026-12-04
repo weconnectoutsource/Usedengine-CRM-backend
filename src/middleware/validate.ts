@@ -5,6 +5,11 @@ import type { RouteSchema } from '../routes/registerRoute'
 const validatePart = (schema: Schema, value: unknown) =>
   schema.validate(value, { abortEarly: false, stripUnknown: true, convert: true })
 
+const replaceFields = (target: Record<string, unknown>, value: Record<string, unknown>) => {
+  for (const key of Object.keys(target)) delete target[key]
+  Object.assign(target, value)
+}
+
 export const validateRequest = (schema: RouteSchema): RequestHandler => {
   return (req, res, next) => {
     if (schema.params) {
@@ -16,7 +21,7 @@ export const validateRequest = (schema: RouteSchema): RequestHandler => {
         })
         return
       }
-      req.params = value
+      replaceFields(req.params, value)
     }
 
     if (schema.query) {
@@ -28,7 +33,7 @@ export const validateRequest = (schema: RouteSchema): RequestHandler => {
         })
         return
       }
-      req.query = value
+      replaceFields(req.query as Record<string, unknown>, value)
     }
 
     if (schema.body) {
