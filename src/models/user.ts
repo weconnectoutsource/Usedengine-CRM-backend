@@ -16,6 +16,18 @@ class User extends Model {
   declare created_by: number | null
   declare calendar_token: string
   declare locale: string
+  declare ban_reason: string | null
+  declare daily_target: number | null
+  declare monthly_target: number | null
+  declare daily_leads_quota: number | null
+  declare shiftTime: number | null
+  declare ip_status: number
+  declare ringcentral_extension_id: string | null
+  declare ringcentral_status: string | null
+  declare is_on_call: number
+  declare inmail_host: string | null
+  declare in_mail_port: string | null
+  declare inmail_encryption: string | null
   declare smtp_email: string | null
   declare smtp_password: string | null
   declare smtp_host: string | null
@@ -87,6 +99,18 @@ User.init(
       allowNull: false,
       defaultValue: 'en',
     },
+    ban_reason: { type: DataTypes.STRING(191), allowNull: true },
+    daily_target: { type: DataTypes.INTEGER, allowNull: true },
+    monthly_target: { type: DataTypes.INTEGER, allowNull: true },
+    daily_leads_quota: { type: DataTypes.INTEGER, allowNull: true, defaultValue: 0 },
+    shiftTime: { type: DataTypes.INTEGER, allowNull: true },
+    ip_status: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
+    ringcentral_extension_id: { type: DataTypes.STRING(64), allowNull: true },
+    ringcentral_status: { type: DataTypes.STRING(64), allowNull: true },
+    is_on_call: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
+    inmail_host: { type: DataTypes.STRING(50), allowNull: true },
+    in_mail_port: { type: DataTypes.STRING(50), allowNull: true },
+    inmail_encryption: { type: DataTypes.STRING(50), allowNull: true },
     imap_host: { type: DataTypes.STRING(50), allowNull: false, defaultValue: '' },
     imap_username: { type: DataTypes.STRING(50), allowNull: false, defaultValue: '' },
     imap_password: { type: DataTypes.STRING(50), allowNull: false, defaultValue: '' },

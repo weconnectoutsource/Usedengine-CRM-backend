@@ -1,44 +1,182 @@
 import Joi from 'joi'
 
+const roleNames = Joi.array().items(Joi.string().trim().min(1).max(191)).example(['staff'])
+const channels = Joi.array().items(Joi.string().trim().max(32)).example(['mail', 'database'])
+
+const userFields = {
+  username: Joi.string().trim().min(3).max(191).example('johndoe'),
+  name: Joi.string().trim().max(191).example('John Doe'),
+  email: Joi.string().trim().email().example('john@usedengines.us'),
+  password: Joi.string().min(8).max(191).example('Password@123'),
+  jobTitle: Joi.string().trim().max(191).allow('', null).example('Sales Manager'),
+  mobile: Joi.string().trim().max(32).allow('', null).example('+14081234567'),
+  phone: Joi.string().trim().max(32).allow('', null).example(''),
+  company: Joi.number().integer().positive().allow(null).example(null),
+  address: Joi.string().trim().max(64).allow('', null).example(''),
+  country: Joi.string().trim().max(100).allow('', null).example(''),
+  city: Joi.string().trim().max(40).allow('', null).example(''),
+  state: Joi.string().trim().max(32).allow('', null).example(''),
+  zipCode: Joi.string().trim().max(32).allow('', null).example(''),
+  website: Joi.string().trim().max(100).allow('', null).example(''),
+  twitter: Joi.string().trim().max(64).allow('', null).example(''),
+  skype: Joi.string().trim().max(100).allow('', null).example(''),
+  hourlyRate: Joi.number().min(0).example(0),
+  channels,
+  locale: Joi.string().trim().max(10).example('en'),
+  roles: roleNames,
+  imapHost: Joi.string().trim().max(50).example('smtp.gmail.com'),
+  imapUsername: Joi.string().trim().max(50).example('info@usedengines.us'),
+  imapPassword: Joi.string().max(50).example('mailbox-password'),
+  mailPort: Joi.string().trim().max(50).example('587'),
+  mailDriver: Joi.string().trim().max(50).example('smtp'),
+  sendMailPort: Joi.string().trim().max(10).example('tls'),
+  inmailHost: Joi.string().trim().max(50).example('mail.usedengines.us'),
+  inMailPort: Joi.string().trim().max(50).example('993'),
+  inmailEncryption: Joi.string().trim().max(50).example('ssl'),
+  dailyTarget: Joi.number().integer().min(0).allow(null).example(10),
+  monthlyTarget: Joi.number().integer().min(0).allow(null).example(200),
+  dailyLeadsQuota: Joi.number().integer().min(0).allow(null).example(25),
+  ringcentralExtensionId: Joi.string().trim().max(64).allow('', null).example(''),
+  shiftTime: Joi.number().integer().valid(1, 2, 3, 4).allow(null).example(1),
+  ipStatus: Joi.number().integer().valid(0, 1).example(0),
+  active: Joi.number().integer().valid(100, 200).example(100),
+  banned: Joi.number().integer().valid(0, 1).example(0),
+  banReason: Joi.string().trim().max(191).allow('', null).example(''),
+}
+
 export const userCreateValidation = Joi.object({
-  username: Joi.string().trim().min(3).max(191).required().messages({
+  username: userFields.username.required().messages({
     'any.required': 'Username is required',
     'string.empty': 'Username cannot be empty',
   }),
-  name: Joi.string().trim().max(191).required().messages({
+  name: userFields.name.required().messages({
     'any.required': 'Name is required',
     'string.empty': 'Name cannot be empty',
   }),
-  email: Joi.string().trim().email().required().messages({
+  email: userFields.email.required().messages({
     'any.required': 'Email is required',
     'string.email': 'Enter a valid email',
   }),
-  password: Joi.string().min(8).required().messages({
+  password: userFields.password.required().messages({
     'any.required': 'Password is required',
     'string.min': 'Password must be at least 8 characters',
   }),
+  jobTitle: userFields.jobTitle.optional(),
+  mobile: userFields.mobile.optional(),
+  phone: userFields.phone.optional(),
+  company: userFields.company.optional(),
+  address: userFields.address.optional(),
+  country: userFields.country.optional(),
+  city: userFields.city.optional(),
+  state: userFields.state.optional(),
+  zipCode: userFields.zipCode.optional(),
+  website: userFields.website.optional(),
+  twitter: userFields.twitter.optional(),
+  skype: userFields.skype.optional(),
+  hourlyRate: userFields.hourlyRate.optional(),
+  channels: userFields.channels.optional(),
+  locale: userFields.locale.optional(),
+  roles: userFields.roles.optional(),
+  imapHost: userFields.imapHost.required().messages({
+    'any.required': 'IMAP host is required',
+    'string.empty': 'IMAP host cannot be empty',
+  }),
+  imapUsername: userFields.imapUsername.required().messages({
+    'any.required': 'IMAP username is required',
+    'string.empty': 'IMAP username cannot be empty',
+  }),
+  imapPassword: userFields.imapPassword.required().messages({
+    'any.required': 'IMAP password is required',
+    'string.empty': 'IMAP password cannot be empty',
+  }),
+  mailPort: userFields.mailPort.required().messages({
+    'any.required': 'Mail port is required',
+    'string.empty': 'Mail port cannot be empty',
+  }),
+  mailDriver: userFields.mailDriver.required().messages({
+    'any.required': 'Mail driver is required',
+    'string.empty': 'Mail driver cannot be empty',
+  }),
+  sendMailPort: userFields.sendMailPort.required().messages({
+    'any.required': 'Mail encryption is required',
+    'string.empty': 'Mail encryption cannot be empty',
+  }),
+  inmailHost: userFields.inmailHost.required().messages({
+    'any.required': 'Incoming mail host is required',
+    'string.empty': 'Incoming mail host cannot be empty',
+  }),
+  inMailPort: userFields.inMailPort.required().messages({
+    'any.required': 'Incoming mail port is required',
+    'string.empty': 'Incoming mail port cannot be empty',
+  }),
+  inmailEncryption: userFields.inmailEncryption.required().messages({
+    'any.required': 'Incoming mail encryption is required',
+    'string.empty': 'Incoming mail encryption cannot be empty',
+  }),
+  dailyTarget: userFields.dailyTarget.optional(),
+  monthlyTarget: userFields.monthlyTarget.optional(),
+  dailyLeadsQuota: userFields.dailyLeadsQuota.optional(),
+  ringcentralExtensionId: userFields.ringcentralExtensionId.optional(),
+  shiftTime: userFields.shiftTime.optional(),
+  ipStatus: userFields.ipStatus.optional(),
+  active: userFields.active.optional(),
 }).meta({ className: 'UserCreateValidation' })
 
 export const userUpdateValidation = Joi.object({
-  username: Joi.string().trim().min(3).max(191).optional(),
-  name: Joi.string().trim().max(191).allow(null, '').optional(),
-  email: Joi.string().trim().email().optional().messages({
+  username: userFields.username.optional(),
+  name: userFields.name.allow('', null).optional(),
+  email: userFields.email.optional().messages({
     'string.email': 'Enter a valid email',
   }),
-  password: Joi.string().min(8).optional().messages({
+  password: userFields.password.allow('').optional().messages({
     'string.min': 'Password must be at least 8 characters',
   }),
+  jobTitle: userFields.jobTitle.optional(),
+  mobile: userFields.mobile.optional(),
+  phone: userFields.phone.optional(),
+  company: userFields.company.optional(),
+  address: userFields.address.optional(),
+  country: userFields.country.optional(),
+  city: userFields.city.optional(),
+  state: userFields.state.optional(),
+  zipCode: userFields.zipCode.optional(),
+  website: userFields.website.optional(),
+  twitter: userFields.twitter.optional(),
+  skype: userFields.skype.optional(),
+  hourlyRate: userFields.hourlyRate.optional(),
+  channels: userFields.channels.optional(),
+  locale: userFields.locale.optional(),
+  roles: userFields.roles.optional(),
+  imapHost: userFields.imapHost.allow('').optional(),
+  imapUsername: userFields.imapUsername.allow('').optional(),
+  imapPassword: userFields.imapPassword.allow('').optional(),
+  mailPort: userFields.mailPort.allow('').optional(),
+  mailDriver: userFields.mailDriver.allow('').optional(),
+  sendMailPort: userFields.sendMailPort.allow('').optional(),
+  inmailHost: userFields.inmailHost.allow('', null).optional(),
+  inMailPort: userFields.inMailPort.allow('', null).optional(),
+  inmailEncryption: userFields.inmailEncryption.allow('', null).optional(),
+  dailyTarget: userFields.dailyTarget.optional(),
+  monthlyTarget: userFields.monthlyTarget.optional(),
+  dailyLeadsQuota: userFields.dailyLeadsQuota.optional(),
+  ringcentralExtensionId: userFields.ringcentralExtensionId.optional(),
+  shiftTime: userFields.shiftTime.optional(),
+  ipStatus: userFields.ipStatus.optional(),
+  active: userFields.active.optional(),
+  banned: userFields.banned.optional(),
+  banReason: userFields.banReason.optional(),
 }).meta({ className: 'UserUpdateValidation' })
 
 export const userParamsValidation = Joi.object({
-  id: Joi.number().integer().positive().required().messages({
+  id: Joi.number().integer().positive().required().example(1).messages({
     'any.required': 'User id is required',
     'number.base': 'User id must be a number',
   }),
 }).meta({ className: 'UserParamsValidation' })
 
 export const userListQueryValidation = Joi.object({
-  search: Joi.string().trim().allow('').optional(),
+  search: Joi.string().trim().allow('').optional().example('john'),
+  active: Joi.number().integer().valid(100, 200).optional().example(100),
   page: Joi.number().integer().min(1).default(1),
   limit: Joi.number().integer().min(1).max(100).default(20),
 }).meta({ className: 'UserListQueryValidation' })
