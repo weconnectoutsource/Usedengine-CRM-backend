@@ -66,6 +66,29 @@ module.exports = {
           WHERE name IN ('menu_settings', 'settings', 'settings_update')
         )
     `);
+
+    await queryInterface.sequelize.query(`
+      DELETE FROM role_permissions
+      WHERE role_id IN (SELECT id FROM roles WHERE lower(name) = 'support')
+    `);
+
+    await queryInterface.sequelize.query(`
+      INSERT INTO role_permissions (permission_id, role_id)
+      SELECT p.id, r.id
+      FROM permissions p
+      CROSS JOIN roles r
+      WHERE lower(r.name) = 'support'
+        AND p.name IN (
+          'menu_leads',
+          'menu_clients',
+          'menu_tickets',
+          'tickets_create',
+          'tickets_update',
+          'tickets_delete',
+          'tickets_reporter'
+        )
+      ON CONFLICT (permission_id, role_id) DO NOTHING
+    `);
   },
 
   async down(queryInterface) {
